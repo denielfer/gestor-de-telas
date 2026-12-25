@@ -8,7 +8,9 @@ Aplicativo para Windows que reúne, em uma janela e um ícone na bandeja, o que 
 - **Controle dos monitores**: ligar e desligar telas, resolução, Hz, HDR, orientação, posição e tela principal.
 - **Brilho, contraste e cores** do monitor pelo PC, com perfis de imagem.
 
-A interface existe só em português.
+![Alt+Tab do Gestor de Telas, com seis janelas em miniatura](docs/imagens/alt-tab.png)
+
+A interface existe só em português. As imagens desta página usam janelas e telas fictícias.
 
 ## Requisitos
 
@@ -34,6 +36,8 @@ Os dois vêm ligados e funcionam em qualquer PC, com ou sem tela de toque.
 - **Alt+Tab** mostra as janelas recentes em miniaturas ao vivo, da última usada para a mais antiga. Com mais de uma tela, cada miniatura diz em qual tela a janela está.
 - **Win+Tab** mostra o mapa das telas, com as janelas de cada uma, e as áreas de trabalho do Windows.
 
+![Win+Tab com três telas e duas áreas de trabalho](docs/imagens/win-tab.png)
+
 | Ação | Como |
 |---|---|
 | Escolher a janela | Tab, Shift+Tab, setas, clique ou toque |
@@ -56,6 +60,8 @@ Para voltar ao Alt+Tab ou ao Win+Tab do Windows, desligue **Alt+Tab próprio** o
 
 Na aba **Tela portátil**, escolha primeiro qual é a sua tela de toque. Sem isso, a faixa de atalhos e o teclado não aparecem.
 
+![Aba Tela portátil, com a lista de janelas e o mapa de monitores](docs/imagens/tela-portatil.png)
+
 - **Toque caindo na tela errada:** use **Configurar toque**, que abre o assistente do Windows para associar o toque à tela certa.
 - **Trazer janelas:** clique em **Trazer** ou arraste a janela da lista até o mapa. **Identificar** mostra o número em cada tela.
 - **Faixa de atalhos:** fica no canto da tela portátil, com **Janelas**, **Telas** e **Teclado**.
@@ -64,6 +70,8 @@ Na aba **Tela portátil**, escolha primeiro qual é a sua tela de toque. Sem iss
 - **Acentos e símbolos:** segure a tecla.
 
 A lista de palavras funciona sem internet.
+
+![Teclado virtual com uma palavra escrita deslizando o dedo](docs/imagens/teclado.png)
 
 ## Controle de telas
 
@@ -76,6 +84,11 @@ Na aba **Controle de telas**, a lista de monitores e os ajustes ficam na mesma p
 - **Restaurar o layout:** Ctrl + Alt + F10 volta ao layout que o app guardou quando você ligou ou desligou telas por ele. Sem isso, não há layout guardado para restaurar.
 
 Os dois atalhos podem ser trocados ou removidos no rodapé da aba.
+
+<p>
+  <img src="docs/imagens/controle-telas.png" width="480" alt="Aba Controle de telas, com brilho, mapa e ajustes dos monitores">
+  <img src="docs/imagens/menu-monitor.png" width="340" alt="Menu do monitor, com brilho, contraste, cores, HDR e perfis">
+</p>
 
 ### Se a tela ficar preta ou errada
 

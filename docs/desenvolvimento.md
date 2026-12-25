@@ -42,6 +42,15 @@ Verificações ao vivo, opções de `TelaPortatil.Tests.dll`. Elas mexem em jane
 - `--watch-live <pasta>` move uma janela do Edge InPrivate e confere se o vigia distingue uma mudança feita por outro processo de um redimensionamento pelo laço do Windows (o mesmo de quando o usuário arrasta a borda).
 - `--move-probe <processo>` move uma janela já aberta desse processo para a outra tela e de volta, mostrando cada tamanho e DPI pelo caminho e o log gerado. Depois devolve a janela ao lugar original.
 
+## Imagens do README
+
+As imagens de `docs/imagens` são desenhadas fora da tela, com janelas e monitores fictícios. Para refazê-las:
+
+```powershell
+dotnet artifacts/unificado/bin/TelaPortatil.Tests/release/TelaPortatil.Tests.dll --readme-images docs/imagens
+dotnet artifacts/unificado/bin/TelaPortatil.Tests/release/TelaPortatil.Tests.dll --readme-panel-images docs/imagens
+```
+
 ## Log de execução
 
 O app grava sempre um log por dia em `%LOCALAPPDATA%\TelaPortatil\logs\AAAA-MM-DD.log`. Ele guarda os últimos 14 dias, com limite de 8 MB por dia, e registra:

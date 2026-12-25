@@ -16,7 +16,7 @@ public partial class DisplayPanel : UserControl, IDisposable
 {
     private DisplaySnapshot? current;
     private DisplaySnapshot? known;
-    private readonly bool previewMode;
+    private bool previewMode;
     private readonly Dictionary<string, CheckBox> selections = new();
     private MonitorState[] displayedMonitors = [];
     private Window? host;
@@ -423,66 +423,11 @@ public partial class DisplayPanel : UserControl, IDisposable
                 ContentRefreshed?.Invoke();
                 return;
             }
-            var previousStates = displayedMonitors;
-            displayedMonitors = monitors;
-            selections.Clear();
-            MonitorList.Children.Clear();
-            brightnessRows.Clear();
-            foreach (var state in monitors)
-            {
-                var monitor = state.Info;
-                var content = new StackPanel();
-                var status = !state.Connected ? "Desconectada" : state.Active ? "Ativa" : "Desativada";
-                var heading = new TextBlock { Text = $"{monitor.GdiName}  ·  {monitor.Name}  ·  {status}", FontWeight = FontWeights.SemiBold,
-                    Foreground = state.Active ? ActiveHeadingBrush : InactiveHeadingBrush };
-                content.Children.Add(heading);
-                var badge = monitor.Width >= 3840 && monitor.Height >= 2160 ? "  ·  4K" : "";
-                content.Children.Add(new TextBlock { Text = (state.Active ? "" : "Configuração salva: ") +
-                    $"{monitor.Width} × {monitor.Height}  ·  {monitor.Hertz:0.##} Hz{badge}" +
-                    (string.IsNullOrEmpty(monitor.Output) ? "" : $"  ·  {monitor.Output}") +
-                    (state.Active && monitor.Primary ? "  ·  Principal" : ""), FontSize = 13, Foreground = SubtleTextBrush, Margin = new Thickness(0, 6, 0, 0) });
-                var oldState = previousStates.FirstOrDefault(s => s.Info.Key == monitor.Key);
-                var check = new CheckBox { Content = content,
-                    IsChecked = preserveSelection && oldState?.Active == state.Active && oldState.Connected == state.Connected &&
-                        previous.TryGetValue(monitor.Key, out var enabled) ? enabled : state.Active,
-                    IsEnabled = state.Connected,
-                    ToolTip = !state.Connected ? "Reconecte o monitor para ativá-lo." : state.Active ?
-                        "Desmarque e aplique para desativar." : "Marque e aplique para reativar esta tela.",
-                    Padding = new Thickness(12, 0, 0, 0) };
-                selections.Add(monitor.Key, check);
-                check.Checked += SelectionChanged;
-                check.Unchecked += SelectionChanged;
-                ToolTipService.SetShowOnDisabled(check, true);
-                var configure = new Button { Content = "Ajustar", IsEnabled = state.Active,
-                    ToolTip = state.Active ? "Mostrar esta tela nos ajustes abaixo: resolução, Hz, HDR, orientação e posição." :
-                        "Ative esta tela para ajustar seus modos de vídeo.",
-                    VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16, 0, 0, 0) };
-                ToolTipService.SetShowOnDisabled(configure, true);
-                configure.Click += (_, _) => OpenSettings(monitor.Key);
-                var rowContent = new Grid();
-                rowContent.ColumnDefinitions.Add(new ColumnDefinition());
-                rowContent.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
-                rowContent.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-                rowContent.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
-                rowContent.Children.Add(check); Grid.SetColumn(configure, 1); rowContent.Children.Add(configure);
-                if (state.Active && state.Connected && !previewMode)
-                {
-                    // Outside the check box, so dragging the slider never toggles the screen.
-                    var brightness = new BrightnessControl(monitor, Brightness);
-                    Grid.SetRow(brightness, 1); Grid.SetColumnSpan(brightness, 2);
-                    rowContent.Children.Add(brightness);
-                    brightnessRows.Add(brightness);
-                    _ = brightness.LoadAsync();
-                }
-                var row = new Border { Background = RowBackgroundBrush, CornerRadius = new CornerRadius(9),
-                    Padding = new Thickness(20), Margin = new Thickness(0, 0, 0, 10), Child = rowContent };
-                MonitorList.Children.Add(row);
-            }
+            ShowMonitors(monitors, preserveSelection ? previous : null, showBrightness: !previewMode);
             UpdateSelectionSafeguards();
             RestoreButton.IsEnabled = !Busy && File.Exists(SnapshotStore.BackupPath);
             if (loadEditor || settingsView is not null) LoadEditor(keepEdits);
-            if (!preserveSelection) StatusText.Text = $"{monitors.Count(m => m.Active)} tela(s) ativa(s), {monitors.Count(m => !m.Active && m.Connected)} desativada(s). " + (RestoreButton.IsEnabled ?
-                "Layout original salvo e disponível para restauração." : "O layout original será salvo antes da primeira alteração.");
+            if (!preserveSelection) ShowSummary();
             UpdateStartupCheck();
             ContentRefreshed?.Invoke();
         }
@@ -496,6 +441,84 @@ public partial class DisplayPanel : UserControl, IDisposable
         {
             UpdateRefreshActivity();
         }
+    }
+
+    /// <param name="previous">Selection to keep where the monitor's state did not change; null to show what is active.</param>
+    private void ShowMonitors(MonitorState[] monitors, Dictionary<string, bool>? previous, bool showBrightness)
+    {
+        var previousStates = displayedMonitors;
+        displayedMonitors = monitors;
+        selections.Clear();
+        MonitorList.Children.Clear();
+        brightnessRows.Clear();
+        foreach (var state in monitors)
+        {
+            var monitor = state.Info;
+            var content = new StackPanel();
+            var status = !state.Connected ? "Desconectada" : state.Active ? "Ativa" : "Desativada";
+            var heading = new TextBlock { Text = $"{monitor.GdiName}  ·  {monitor.Name}  ·  {status}", FontWeight = FontWeights.SemiBold,
+                Foreground = state.Active ? ActiveHeadingBrush : InactiveHeadingBrush };
+            content.Children.Add(heading);
+            var badge = monitor.Width >= 3840 && monitor.Height >= 2160 ? "  ·  4K" : "";
+            content.Children.Add(new TextBlock { Text = (state.Active ? "" : "Configuração salva: ") +
+                $"{monitor.Width} × {monitor.Height}  ·  {monitor.Hertz:0.##} Hz{badge}" +
+                (string.IsNullOrEmpty(monitor.Output) ? "" : $"  ·  {monitor.Output}") +
+                (state.Active && monitor.Primary ? "  ·  Principal" : ""), FontSize = 13, Foreground = SubtleTextBrush, Margin = new Thickness(0, 6, 0, 0) });
+            var oldState = previousStates.FirstOrDefault(s => s.Info.Key == monitor.Key);
+            var check = new CheckBox { Content = content,
+                IsChecked = previous is not null && oldState?.Active == state.Active && oldState.Connected == state.Connected &&
+                    previous.TryGetValue(monitor.Key, out var enabled) ? enabled : state.Active,
+                IsEnabled = state.Connected,
+                ToolTip = !state.Connected ? "Reconecte o monitor para ativá-lo." : state.Active ?
+                    "Desmarque e aplique para desativar." : "Marque e aplique para reativar esta tela.",
+                Padding = new Thickness(12, 0, 0, 0) };
+            selections.Add(monitor.Key, check);
+            check.Checked += SelectionChanged;
+            check.Unchecked += SelectionChanged;
+            ToolTipService.SetShowOnDisabled(check, true);
+            var configure = new Button { Content = "Ajustar", IsEnabled = state.Active,
+                ToolTip = state.Active ? "Mostrar esta tela nos ajustes abaixo: resolução, Hz, HDR, orientação e posição." :
+                    "Ative esta tela para ajustar seus modos de vídeo.",
+                VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(16, 0, 0, 0) };
+            ToolTipService.SetShowOnDisabled(configure, true);
+            configure.Click += (_, _) => OpenSettings(monitor.Key);
+            var rowContent = new Grid();
+            rowContent.ColumnDefinitions.Add(new ColumnDefinition());
+            rowContent.ColumnDefinitions.Add(new ColumnDefinition { Width = GridLength.Auto });
+            rowContent.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            rowContent.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+            rowContent.Children.Add(check); Grid.SetColumn(configure, 1); rowContent.Children.Add(configure);
+            if (state.Active && state.Connected && showBrightness)
+            {
+                // Outside the check box, so dragging the slider never toggles the screen.
+                var brightness = new BrightnessControl(monitor, Brightness);
+                Grid.SetRow(brightness, 1); Grid.SetColumnSpan(brightness, 2);
+                rowContent.Children.Add(brightness);
+                brightnessRows.Add(brightness);
+                _ = brightness.LoadAsync();
+            }
+            var row = new Border { Background = RowBackgroundBrush, CornerRadius = new CornerRadius(9),
+                Padding = new Thickness(20), Margin = new Thickness(0, 0, 0, 10), Child = rowContent };
+            MonitorList.Children.Add(row);
+        }
+    }
+
+    private void ShowSummary() =>
+        StatusText.Text = $"{displayedMonitors.Count(m => m.Active)} tela(s) ativa(s), {displayedMonitors.Count(m => !m.Active && m.Connected)} desativada(s). " + (RestoreButton.IsEnabled ?
+            "Layout original salvo e disponível para restauração." : "O layout original será salvo antes da primeira alteração.");
+
+    /// <summary>Shows the given monitors in place of the driver's; from then on nothing is read from Windows.</summary>
+    internal void LoadPreviewForTest(MonitorState[] monitors, EditorState editor)
+    {
+        previewMode = true;
+        UpdateRefreshActivity();
+        current = editor.Snapshot;
+        ShowMonitors(monitors, null, showBrightness: true);
+        UpdateSelectionSafeguards();
+        RestoreButton.IsEnabled = true;
+        ShowEditor(new DisplaySettingsView(editor));
+        ShowSummary();
+        ContentRefreshed?.Invoke();
     }
 
     private async void ApplyClick(object sender, RoutedEventArgs e)
@@ -622,14 +645,18 @@ public partial class DisplayPanel : UserControl, IDisposable
         if (settingsView is not null) { settingsView.Reload(keepEdits); return; }
         try
         {
-            var editor = new DisplaySettingsView { EnsureVisible = MoveToActiveScreen };
-            editor.Applied += SettingsApplied;
-            editor.BusyChanged += SettingsBusyChanged;
-            settingsView = editor;
-            SettingsHost.Content = editor;
-            SettingsPlaceholder.Visibility = Visibility.Collapsed;
+            ShowEditor(new DisplaySettingsView { EnsureVisible = MoveToActiveScreen });
         }
         catch (Exception ex) { CloseEditor(ex.Message); }
+    }
+
+    private void ShowEditor(DisplaySettingsView editor)
+    {
+        editor.Applied += SettingsApplied;
+        editor.BusyChanged += SettingsBusyChanged;
+        settingsView = editor;
+        SettingsHost.Content = editor;
+        SettingsPlaceholder.Visibility = Visibility.Collapsed;
     }
 
     private void CloseEditor(string message)
