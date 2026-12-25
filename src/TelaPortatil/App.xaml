@@ -149,6 +149,7 @@
    </ControlTemplate></Setter.Value></Setter>
   </Style>
   <Style TargetType="local:TouchButton" BasedOn="{StaticResource {x:Type Button}}"/>
+  <Style TargetType="local:TouchRepeatButton" BasedOn="{StaticResource {x:Type Button}}"/>
   <Style TargetType="local:TouchCheckBox" BasedOn="{StaticResource {x:Type CheckBox}}"/>
   <Style TargetType="local:TouchComboBox" BasedOn="{StaticResource {x:Type ComboBox}}"/>
   <Style TargetType="local:TouchComboBoxItem" BasedOn="{StaticResource {x:Type ComboBoxItem}}"/>
