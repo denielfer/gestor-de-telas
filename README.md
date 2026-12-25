@@ -86,8 +86,8 @@ Na aba **Controle de telas**, a lista de monitores e os ajustes ficam na mesma p
 Os dois atalhos podem ser trocados ou removidos no rodapé da aba.
 
 <p>
-  <img src="docs/imagens/controle-telas.png" width="480" alt="Aba Controle de telas, com brilho, mapa e ajustes dos monitores">
-  <img src="docs/imagens/menu-monitor.png" width="340" alt="Menu do monitor, com brilho, contraste, cores, HDR e perfis">
+  <img src="docs/imagens/controle-telas.png" width="455" alt="Aba Controle de telas, com brilho, mapa e ajustes dos monitores">
+  <img src="docs/imagens/menu-monitor.png" width="335" alt="Menu do monitor, com brilho, contraste, cores, HDR e perfis">
 </p>
 
 ### Se a tela ficar preta ou errada
