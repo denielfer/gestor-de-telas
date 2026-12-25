@@ -1,0 +1,12 @@
+palavras-pt-br.txt: palavras do português do Brasil com a contagem de uso, uma por linha.
+
+Origem: lista pt_br_50k de FrequencyWords, de Hermit Dave
+https://github.com/hermitdave/FrequencyWords
+Dados de legendas do corpus OpenSubtitles 2018 (https://opus.nlpl.eu/OpenSubtitles2018.php).
+
+Licença: CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+
+Alteração: foram removidas as entradas com menos de 2 ou mais de 16 letras e as que o
+corretor pt-BR do Windows não aceita, como nomes e erros de digitação. Depois foram
+removidas as palavras em inglês que o corretor aceita, por regras de grafia e revisão manual.
+Esta versão alterada segue sob a mesma licença.

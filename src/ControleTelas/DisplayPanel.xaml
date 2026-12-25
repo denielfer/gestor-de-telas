@@ -1,0 +1,74 @@
+<UserControl x:Class="ControleTelas.DisplayPanel"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Background="#10151E" Foreground="#EBF0F7"
+        FontFamily="Segoe UI" FontSize="14">
+  <UserControl.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#253247"/><Setter Property="Foreground" Value="#F1F5FA"/>
+      <Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="17,11"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,10,0"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="Surface" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value="0.8"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value="0.4"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="CheckBox">
+      <Setter Property="Foreground" Value="#EBF0F7"/><Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="FontSize" Value="15"/>
+    </Style>
+  </UserControl.Resources>
+  <ScrollViewer x:Name="PageScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+  <StackPanel x:Name="Overview" Margin="30,25">
+    <Grid x:Name="PageHeader">
+      <StackPanel Margin="0,0,110,0">
+        <TextBlock x:Name="PageEyebrow" Text="CONTROLE DE TELAS" FontSize="12" FontWeight="SemiBold" Foreground="#78B9FF"/>
+        <TextBlock x:Name="PageTitle" Text="Seu setup, na hora de jogar." FontSize="29" FontWeight="SemiBold" Margin="0,8,0,5"/>
+        <TextBlock x:Name="PageSubtitle" Text="Ative, desative e ajuste suas telas numa página só." Foreground="#A6B3C6" TextWrapping="Wrap"/>
+      </StackPanel>
+      <Button x:Name="RefreshButton" Content="Atualizar" HorizontalAlignment="Right" VerticalAlignment="Top" Click="RefreshClick" Margin="0"
+              ToolTip="Lê de novo as telas, a lista e os ajustes. Ajustes pendentes compatíveis são mantidos."/>
+    </Grid>
+    <Border x:Name="Instructions" Background="#182332" CornerRadius="9" Padding="16" Margin="0,22,0,16">
+      <TextBlock x:Name="InstructionText" TextWrapping="Wrap" Foreground="#BCD0E8" LineHeight="22"
+        Text="Mantenha pelo menos uma tela marcada. As telas desativadas continuam nesta lista. Marque as telas que deseja usar e clique em Aplicar seleção. Confirme a mudança em até 20 segundos ou o layout anterior será restaurado."/>
+    </Border>
+    <TextBlock x:Name="ListTitle" Text="TELAS" Foreground="#78B9FF" FontSize="12" FontWeight="SemiBold" Margin="0,0,0,10"/>
+    <StackPanel x:Name="MonitorList"/>
+    <WrapPanel Margin="0,8,0,0">
+      <Button x:Name="ApplyButton" Content="Aplicar seleção" Background="#397BD9" FontWeight="SemiBold" Click="ApplyClick"/>
+    </WrapPanel>
+    <TextBlock x:Name="StatusText" Text="Lendo telas…" TextWrapping="Wrap" Foreground="#91A2BA" Margin="0,12,0,0"/>
+    <Border x:Name="SettingsSection" BorderBrush="#2A3546" BorderThickness="0,1,0,0" Margin="0,24,0,0" Padding="0,20,0,0">
+      <Grid>
+        <ContentControl x:Name="SettingsHost" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch" Focusable="False"/>
+        <TextBlock x:Name="SettingsPlaceholder" Text="Os ajustes de resolução, Hz, HDR e posição aparecem aqui depois de ler as telas."
+                   Foreground="#91A2BA" TextWrapping="Wrap"/>
+      </Grid>
+    </Border>
+    <Border x:Name="PageFooter" BorderBrush="#2A3546" BorderThickness="0,1,0,0" Margin="0,24,0,0" Padding="0,18,0,0">
+      <StackPanel>
+        <WrapPanel Margin="0,0,0,12">
+          <Button x:Name="RestoreButton" Content="Restaurar layout original" Click="RestoreClick"/>
+          <Button x:Name="MonitorMenuButton" Content="Abrir menu do monitor" Click="MonitorMenuClick"
+                  ToolTip="Brilho, contraste, cores e perfis da tela onde está o mouse, num menu sobre a tela."/>
+          <Button Content="Minimizar para bandeja" Click="TrayClick" Margin="0"/>
+        </WrapPanel>
+        <TextBlock Text="Atalhos, enquanto o aplicativo estiver aberto. Clique num deles para trocar." Foreground="#91A2BA" TextWrapping="Wrap" Margin="0,0,0,8"/>
+        <StackPanel x:Name="Shortcuts"/>
+        <CheckBox x:Name="StartupCheck" Content="Iniciar com o Windows, minimizado na bandeja" FontSize="13"
+                  Margin="0,12,0,0" Checked="StartupChanged" Unchecked="StartupChanged"/>
+        <CheckBox x:Name="ModeMemoryCheck" Content="Lembrar resolução e Hz de cada monitor, mesmo em outra porta ou com outras telas" FontSize="13"
+                  Margin="0,10,0,0" Checked="ModeMemoryChanged" Unchecked="ModeMemoryChanged"
+                  ToolTip="O Windows guarda o modo por combinação de telas e portas. Com esta opção, um monitor que volta numa conexão nova recebe a resolução e o Hz que usava."/>
+        <TextBlock Text="O ganho de desempenho varia conforme a GPU e o conteúdo da tela secundária." FontSize="12" Foreground="#718199" Margin="0,12,0,0" TextWrapping="Wrap"/>
+      </StackPanel>
+    </Border>
+  </StackPanel>
+  </ScrollViewer>
+</UserControl>

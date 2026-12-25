@@ -1,0 +1,36 @@
+<!-- The 0–100 slider of the monitor menu and of the brightness lines in the list. -->
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style x:Key="TrackPart" TargetType="RepeatButton">
+    <Setter Property="Focusable" Value="False"/><Setter Property="IsTabStop" Value="False"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="RepeatButton">
+      <Border Background="Transparent" Height="26"><Border Background="{TemplateBinding Background}" Height="6" CornerRadius="3"/></Border>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+  <!-- Foreground is the filled part of the track. -->
+  <Style x:Key="LevelSlider" TargetType="Slider">
+    <Setter Property="Minimum" Value="0"/><Setter Property="Maximum" Value="100"/>
+    <Setter Property="SmallChange" Value="1"/><Setter Property="LargeChange" Value="10"/>
+    <Setter Property="IsSnapToTickEnabled" Value="True"/><Setter Property="TickFrequency" Value="1"/>
+    <Setter Property="IsMoveToPointEnabled" Value="True"/><Setter Property="Foreground" Value="#78B9FF"/>
+    <Setter Property="FocusVisualStyle" Value="{x:Null}"/><Setter Property="VerticalAlignment" Value="Center"/>
+    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Slider">
+      <Grid Background="Transparent" Height="30">
+        <Track x:Name="PART_Track">
+          <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource TrackPart}" Background="{TemplateBinding Foreground}" Command="Slider.DecreaseLarge"/></Track.DecreaseRepeatButton>
+          <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource TrackPart}" Background="#2EFFFFFF" Command="Slider.IncreaseLarge"/></Track.IncreaseRepeatButton>
+          <Track.Thumb><Thumb Focusable="False" Cursor="Hand"><Thumb.Template><ControlTemplate TargetType="Thumb">
+            <Grid Width="22" Height="22" Background="Transparent">
+              <Ellipse Width="18" Height="18" Fill="#F5F5F7"
+                       Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Slider}}">
+                <Ellipse.Style><Style TargetType="Ellipse"><Setter Property="StrokeThickness" Value="0"/><Style.Triggers>
+                  <DataTrigger Binding="{Binding IsKeyboardFocused, RelativeSource={RelativeSource AncestorType=Slider}}" Value="True"><Setter Property="StrokeThickness" Value="4"/></DataTrigger>
+                </Style.Triggers></Style></Ellipse.Style>
+              </Ellipse>
+            </Grid>
+          </ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+        </Track>
+      </Grid>
+    </ControlTemplate></Setter.Value></Setter>
+  </Style>
+</ResourceDictionary>

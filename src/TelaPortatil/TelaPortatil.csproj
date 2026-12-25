@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>TelaPortatil</AssemblyName>
+    <Version>0.1.0</Version>
+    <!-- WPF owns DPI initialization; WinForms is used only for NotifyIcon. -->
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ControleTelas\ControleTelas.csproj" />
+    <InternalsVisibleTo Include="TelaPortatil.Tests" />
+    <EmbeddedResource Include="Assets\palavras-pt-br.txt" LogicalName="palavras-pt-br.txt" />
+    <!-- Set before WPF initializes input; use Windows pointer events instead of legacy WISP. -->
+    <RuntimeHostConfigurationOption Include="Switch.System.Windows.Input.Stylus.EnablePointerSupport" Value="true" />
+  </ItemGroup>
+</Project>

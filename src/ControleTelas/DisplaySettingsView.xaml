@@ -1,0 +1,117 @@
+<UserControl x:Class="ControleTelas.DisplaySettingsView"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Background="#10151E" Foreground="#EBF0F7" FontFamily="Segoe UI" FontSize="14">
+  <UserControl.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Background" Value="#253247"/><Setter Property="Foreground" Value="#F1F5FA"/>
+      <Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="14,10"/>
+      <Setter Property="Cursor" Value="Hand"/><Setter Property="Margin" Value="0,0,8,0"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="Surface" Background="{TemplateBinding Background}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Opacity" Value="0.8"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value="0.4"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ComboBox"><Setter Property="Padding" Value="8"/><Setter Property="MinHeight" Value="36"/>
+      <Setter Property="Foreground" Value="#172333"/><Setter Property="Background" Value="White"/></Style>
+    <Style TargetType="TextBox"><Setter Property="Padding" Value="9,0"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="MinHeight" Value="36"/>
+      <Setter Property="Background" Value="#1B283A"/><Setter Property="Foreground" Value="White"/>
+      <Setter Property="CaretBrush" Value="White"/><Setter Property="BorderBrush" Value="#41536C"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox">
+        <Border x:Name="Surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="8">
+          <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#78B9FF"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#78B9FF"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value="0.5"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter></Style>
+    <Style x:Key="Label" TargetType="TextBlock"><Setter Property="Foreground" Value="#A6B3C6"/>
+      <Setter Property="Margin" Value="0,0,0,7"/><Setter Property="FontSize" Value="12"/></Style>
+  </UserControl.Resources>
+  <Grid>
+  <Grid x:Name="EditorContent">
+    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+      <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <StackPanel x:Name="EditorHeader" Margin="0,0,0,14">
+      <TextBlock x:Name="EditorTitle" Text="AJUSTES DAS TELAS ATIVAS" Foreground="#78B9FF" FontSize="12" FontWeight="SemiBold"/>
+      <TextBlock x:Name="EditorHint" Text="Arraste no mapa ou informe as coordenadas. As mudanças serão testadas antes de serem mantidas." Foreground="#A6B3C6" TextWrapping="Wrap" Margin="0,6,0,0"/>
+    </StackPanel>
+    <Border Grid.Row="1" Background="#182332" CornerRadius="9" Padding="12" Height="230">
+      <Grid><Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Canvas x:Name="Map" Background="Transparent" ClipToBounds="True" SizeChanged="MapSizeChanged"
+          MouseMove="MapMouseMove" MouseLeftButtonUp="MapMouseUp"/>
+        <TextBlock Grid.Row="1" Text="Clique para selecionar · Arraste para mover · Encaixe automático nas bordas · Posições em pixels"
+          Foreground="#91A2BA" FontSize="12" Margin="4,9,0,0" TextWrapping="Wrap"/>
+      </Grid>
+    </Border>
+    <StackPanel x:Name="ControlsPanel" Grid.Row="2" Margin="0,18,0,12">
+        <Grid Margin="0,0,0,18"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+          <ComboBox x:Name="MonitorPicker" DisplayMemberPath="Label" SelectionChanged="MonitorChanged"/>
+          <Button x:Name="PrimaryButton" Grid.Column="1" Content="Definir como principal" Click="PrimaryClick" Margin="12,0,0,0"/>
+        </Grid>
+        <!-- One grid for every field, so the lines stay aligned at any width. -->
+        <Grid Margin="0,0,0,14">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="1.1*"/><ColumnDefinition Width="0.9*"/>
+            <ColumnDefinition Width="1.1*"/><ColumnDefinition Width="1.3*"/></Grid.ColumnDefinitions>
+          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+          <StackPanel Margin="0,0,14,0"><TextBlock Text="RESOLUÇÃO" Style="{StaticResource Label}"/>
+            <ComboBox x:Name="ResolutionPicker" DisplayMemberPath="Label" SelectionChanged="ResolutionChanged"/>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Margin="0,0,14,0"><TextBlock Text="FREQUÊNCIA" Style="{StaticResource Label}"/>
+            <ComboBox x:Name="RatePicker" DisplayMemberPath="RateLabel" SelectionChanged="RateChanged"/>
+          </StackPanel>
+          <StackPanel Grid.Column="2" Margin="0,0,14,0"><TextBlock Text="ORIENTAÇÃO" Style="{StaticResource Label}"/>
+            <ComboBox x:Name="RotationPicker" SelectionChanged="RotationChanged"/>
+          </StackPanel>
+          <StackPanel Grid.Column="3"><TextBlock Text="CORES / HDR" Style="{StaticResource Label}"/>
+            <CheckBox x:Name="HdrToggle" Content="Usar HDR" Foreground="White" MinHeight="36" VerticalContentAlignment="Center" Checked="HdrChanged" Unchecked="HdrChanged"/>
+            <TextBlock x:Name="HdrStatus" FontSize="12" Foreground="#91A2BA" TextWrapping="Wrap"/>
+          </StackPanel>
+          <StackPanel Grid.Row="1" Margin="0,14,14,0"><TextBlock Text="POSIÇÃO X" Style="{StaticResource Label}"/><TextBox x:Name="PositionX"/></StackPanel>
+          <StackPanel Grid.Row="1" Grid.Column="1" Margin="0,14,14,0"><TextBlock Text="POSIÇÃO Y" Style="{StaticResource Label}"/><TextBox x:Name="PositionY"/></StackPanel>
+          <Button x:Name="PositionButton" Grid.Row="1" Grid.Column="2" Grid.ColumnSpan="2" Content="Atualizar posição" Click="PositionClick" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0"/>
+          <StackPanel Grid.Row="2" Margin="0,14,14,0"><TextBlock Text="POSICIONAR" Style="{StaticResource Label}"/>
+            <ComboBox x:Name="DockSide"/>
+          </StackPanel>
+          <StackPanel Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Margin="0,14,14,0"><TextBlock Text="EM RELAÇÃO A" Style="{StaticResource Label}"/>
+            <ComboBox x:Name="AnchorPicker" DisplayMemberPath="Label"/>
+          </StackPanel>
+          <Button x:Name="DockButton" Grid.Row="2" Grid.Column="3" Content="Encaixar" Click="DockClick" HorizontalAlignment="Left" VerticalAlignment="Bottom" Margin="0"/>
+        </Grid>
+        <TextBlock x:Name="MonitorDetails" Foreground="#91A2BA" FontSize="12" TextWrapping="Wrap"/>
+    </StackPanel>
+    <Grid Grid.Row="3"><Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+      <TextBlock x:Name="SettingsStatus" Text="Nenhuma alteração é aplicada até clicar em Aplicar ajustes." TextWrapping="Wrap"
+        Foreground="#BCD0E8" Margin="0,0,0,14"/>
+      <Grid Grid.Row="1"><Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <Button x:Name="ArrangeButton" Content="Organizar em linha" Click="ArrangeClick" HorizontalAlignment="Left"/>
+        <StackPanel Grid.Column="1" Orientation="Horizontal">
+          <Button x:Name="CancelButton" Content="Descartar ajustes" Click="DiscardClick"
+                  ToolTip="Volta os controles e o mapa à configuração atual das telas."/>
+          <Button x:Name="SaveButton" Content="Aplicar ajustes" Background="#397BD9" FontWeight="SemiBold" Click="SaveClick" Margin="0"/>
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </Grid>
+  <Grid x:Name="ConfirmationOverlay" Background="#D910151E" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle">
+    <Border x:Name="ConfirmationCard" Background="#182332" BorderBrush="#78B9FF" BorderThickness="1" CornerRadius="12" Padding="26"
+            MaxWidth="500" Margin="24" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <StackPanel>
+        <TextBlock Text="As telas estão corretas?" FontSize="24" FontWeight="SemiBold"/>
+        <TextBlock x:Name="ConfirmationCountdown" Margin="0,16,0,22" TextWrapping="Wrap"/>
+        <WrapPanel>
+          <Button x:Name="KeepButton" Content="Manter configuração" Background="#397BD9" Click="KeepClick"/>
+          <Button x:Name="RevertButton" Content="Reverter" Click="RevertClick" Margin="0"/>
+        </WrapPanel>
+      </StackPanel>
+    </Border>
+  </Grid>
+  </Grid>
+</UserControl>

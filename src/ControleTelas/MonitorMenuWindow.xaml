@@ -1,0 +1,72 @@
+<Window x:Class="ControleTelas.MonitorMenuWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Menu do monitor" WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        ResizeMode="NoResize" ShowInTaskbar="False" Topmost="True" SizeToContent="Height" Width="500"
+        WindowStartupLocation="Manual" Foreground="#F5F5F7" FontFamily="Segoe UI" FontSize="14" UseLayoutRounding="True">
+  <Window.Resources>
+    <ResourceDictionary>
+    <ResourceDictionary.MergedDictionaries><ResourceDictionary Source="/ControleTelas;component/LevelSlider.xaml"/></ResourceDictionary.MergedDictionaries>
+    <Style x:Key="MenuButton" TargetType="Button">
+      <Setter Property="Foreground" Value="#F5F5F7"/><Setter Property="Background" Value="#14FFFFFF"/>
+      <Setter Property="BorderBrush" Value="#30FFFFFF"/><Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Padding" Value="12,7"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontSize" Value="13"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+        <Border x:Name="Surface" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}">
+          <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#28FFFFFF"/></Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Surface" Property="BorderBrush" Value="#78B9FF"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Surface" Property="Opacity" Value="0.5"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    <Style x:Key="LinkButton" TargetType="Button" BasedOn="{StaticResource MenuButton}">
+      <Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/>
+      <Setter Property="Foreground" Value="#C6C7D3"/><Setter Property="FontSize" Value="12"/><Setter Property="Padding" Value="8,5"/>
+    </Style>
+    <!-- Foreground is the track when on. -->
+    <Style x:Key="MenuSwitch" TargetType="CheckBox">
+      <Setter Property="Foreground" Value="#78B9FF"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/><Setter Property="HorizontalAlignment" Value="Left"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+        <Grid Background="Transparent" Height="30">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <Border x:Name="Switch" Width="44" Height="24" CornerRadius="12" Background="#2EFFFFFF" BorderBrush="Transparent" BorderThickness="2">
+              <Ellipse x:Name="Knob" Width="16" Height="16" Fill="#F5F5F7" HorizontalAlignment="Left" Margin="2,0"/>
+            </Border>
+            <ContentPresenter VerticalAlignment="Center" Margin="10,0,0,0"/>
+          </StackPanel>
+        </Grid>
+        <ControlTemplate.Triggers>
+          <Trigger Property="IsChecked" Value="True">
+            <Setter TargetName="Switch" Property="Background" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}"/>
+            <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/>
+          </Trigger>
+          <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Switch" Property="BorderBrush" Value="#F5F5F7"/></Trigger>
+          <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Switch" Property="Opacity" Value="0.4"/></Trigger>
+        </ControlTemplate.Triggers>
+      </ControlTemplate></Setter.Value></Setter>
+    </Style>
+    </ResourceDictionary>
+  </Window.Resources>
+  <Border x:Name="Card" Background="#F2191C26" BorderBrush="#40FFFFFF" BorderThickness="1" CornerRadius="18" Padding="24,20,24,14">
+    <StackPanel>
+      <TextBlock x:Name="Heading" FontSize="19" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+      <TextBlock x:Name="Status" Text="Lendo o monitor…" Foreground="#C6C7D3" FontSize="13" TextWrapping="Wrap" Margin="0,4,0,0"/>
+      <StackPanel x:Name="Controls" Visibility="Collapsed" Margin="0,12,0,0">
+        <StackPanel x:Name="Rows"/>
+        <TextBlock x:Name="ProfilesTitle" Text="Perfis" Foreground="#C6C7D3" FontSize="13" Margin="0,14,0,8"/>
+        <UniformGrid x:Name="Profiles" Rows="1" Margin="-4,0"/>
+      </StackPanel>
+      <DockPanel Margin="-8,10,-8,0" LastChildFill="False">
+        <Button x:Name="UndoButton" Style="{StaticResource LinkButton}" Content="Desfazer mudanças" IsEnabled="False" Click="UndoClick"
+                ToolTip="Volta aos valores de quando este menu abriu."/>
+        <Button Style="{StaticResource LinkButton}" Content="Fechar (Esc)" DockPanel.Dock="Right" Click="CloseClick"/>
+      </DockPanel>
+    </StackPanel>
+  </Border>
+</Window>
