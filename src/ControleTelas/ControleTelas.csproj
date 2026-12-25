@@ -11,5 +11,5 @@
     <Version>0.5.0</Version>
     <NoWarn>$(NoWarn);WFO0003</NoWarn>
   </PropertyGroup>
-  <ItemGroup><InternalsVisibleTo Include="ControleTelas.Tests" /><InternalsVisibleTo Include="TelaPortatil" /></ItemGroup>
+  <ItemGroup><InternalsVisibleTo Include="ControleTelas.Tests" /><InternalsVisibleTo Include="TelaPortatil.Tests" /><InternalsVisibleTo Include="TelaPortatil" /></ItemGroup>
 </Project>

@@ -9,6 +9,7 @@ internal static class Program
     private static int Main(string[] args)
     {
         if (args.Length == 2 && args[0] == "--integration-checks") return IntegrationChecks.Run(args[1]);
+        if (args.Length == 2 && args[0] == "--readme-panel-images") return ReadmePanelImages.Run(args[1]);
         if (args.Length == 2 && args[0] == "--move-probe") return LiveMoveProbe.Run(args[1]);
         if (args.Length == 2 && args[0] == "--watch-live") return LiveWatchCheck.Run(args[1]);
         if (args.Length == 2 && args[0] == "--move-live") return LiveMoveCheck.Run(args[1]);
